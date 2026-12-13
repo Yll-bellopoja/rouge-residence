@@ -7,6 +7,9 @@ const de: Dictionary = {
       "Rouge Residence Prishtina im Koral Tower: Self-Check-in, WLAN, Hausregeln, Essen, Verkehr und lokale Tipps für unsere Gäste.",
     ogTitle: "Rouge Residence Prishtina",
   },
+  privacy: {
+    wifiPrivate: "Das Passwort finden Sie im privaten Gästelink, den wir Ihnen vor dem Check-in senden.",
+  },
   nav: {
     apartment: "Wohnung",
     checkin: "Check-in",

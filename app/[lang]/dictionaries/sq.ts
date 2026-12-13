@@ -7,6 +7,9 @@ const sq: Dictionary = {
       "Rouge Residence Prishtina në Koral Tower: hyrja e pavarur, Wi-Fi, rregullat e shtëpisë, ushqimi, transporti dhe këshilla lokale për mysafirët tanë.",
     ogTitle: "Rouge Residence Prishtina",
   },
+  privacy: {
+    wifiPrivate: "Fjalëkalimi është te linku privat që ju dërgojmë para hyrjes.",
+  },
   nav: {
     apartment: "Banesa",
     checkin: "Hyrja",

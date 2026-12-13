@@ -29,10 +29,12 @@ function rememberLanguage(code: string) {
 function LanguageSwitcher({
   current,
   label,
+  pathSuffix = "",
   className = "",
 }: {
   current: string;
   label: string;
+  pathSuffix?: string;
   className?: string;
 }) {
   return (
@@ -44,7 +46,7 @@ function LanguageSwitcher({
       {LANGS.map((l) => (
         <a
           key={l.code}
-          href={`/${l.code}`}
+          href={`/${l.code}${pathSuffix}`}
           hrefLang={l.code}
           lang={l.code}
           title={l.name}
@@ -67,10 +69,14 @@ export default function SiteHeader({
   lang,
   labels,
   whatsapp,
+  showCheckin = true,
+  pathSuffix = "",
 }: {
   lang: string;
   labels: Labels;
   whatsapp: string;
+  showCheckin?: boolean;
+  pathSuffix?: string;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -83,7 +89,7 @@ export default function SiteHeader({
     { href: "#transport", label: labels.transport },
     { href: "#shopping", label: labels.essentials },
     { href: "#emergency", label: labels.emergency },
-  ];
+  ].filter((link) => showCheckin || link.href !== "#checkin");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -126,7 +132,7 @@ export default function SiteHeader({
             ))}
           </nav>
 
-          <LanguageSwitcher current={lang} label={labels.language} className="hidden sm:flex" />
+          <LanguageSwitcher current={lang} label={labels.language} pathSuffix={pathSuffix} className="hidden sm:flex" />
 
           <button
             type="button"
@@ -146,7 +152,7 @@ export default function SiteHeader({
         <nav className="h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 px-6 pb-10 pt-4 xl:hidden">
           <div className="mb-4 flex items-center justify-between sm:hidden">
             <span className="text-xs uppercase tracking-[0.3em] text-white/50">{labels.language}</span>
-            <LanguageSwitcher current={lang} label={labels.language} />
+            <LanguageSwitcher current={lang} label={labels.language} pathSuffix={pathSuffix} />
           </div>
           {links.map((link) => (
             <a
