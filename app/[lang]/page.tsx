@@ -119,7 +119,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <span className="hidden sm:inline"> · Koral Tower · Prishtina</span>
           </p>
           <h1 className="mb-6 text-6xl font-semibold leading-[0.95] text-white md:text-8xl lg:text-9xl">
-            {t.hero.welcome}
+            {t.hero.welcome}{" "}
             <span className="mt-2 block italic text-[#f2cdbd]">Rouge Residence</span>
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-base leading-7 text-white/85 md:text-lg">{t.hero.text}</p>

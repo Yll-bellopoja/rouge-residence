@@ -56,6 +56,16 @@ export async function generateMetadata({
   };
 }
 
+// Tells Google the site's name, so search results show
+// "Rouge Residence Prishtina" instead of the hosting provider.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Rouge Residence Prishtina",
+  alternateName: ["Rouge Residence", "Rouge Residence Koral Tower"],
+  url: "https://rouge-residence.vercel.app/",
+};
+
 export const viewport: Viewport = {
   themeColor: "#5d171b",
 };
@@ -72,7 +82,15 @@ export default async function RootLayout({
       lang={lang}
       className={`${display.variable} ${sans.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
