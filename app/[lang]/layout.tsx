@@ -48,11 +48,12 @@ export async function generateMetadata({
       ],
     },
     alternates: {
+      canonical: `/${lang}`,
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
     },
-    // This guide contains the apartment address and Wi-Fi details,
-    // so it is kept out of search engines. Guests reach it via the link.
-    robots: { index: false, follow: false },
+    // The public pages are indexed. The Wi-Fi password and exact address
+    // live only on the private guest link, which sets its own noindex.
+    robots: { index: true, follow: true },
   };
 }
 

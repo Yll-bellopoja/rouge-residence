@@ -5,6 +5,9 @@ const en = {
       "Rouge Residence Prishtina at Koral Tower: self check-in, Wi-Fi, house rules, food, transport and local tips for our guests.",
     ogTitle: "Rouge Residence Prishtina",
   },
+  privacy: {
+    wifiPrivate: "The password is in the private guest link we send you before check-in.",
+  },
   nav: {
     apartment: "Apartment",
     checkin: "Check-In",
