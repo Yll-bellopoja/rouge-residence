@@ -28,6 +28,7 @@ export async function generateMetadata({
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
   return {
+    metadataBase: new URL("https://rouge-residence.vercel.app"),
     applicationName: "Rouge Residence Prishtina",
     title: t.meta.title,
     description: t.meta.description,
