@@ -2,10 +2,10 @@ import type { Dictionary } from "./en";
 
 const sq: Dictionary = {
   meta: {
-    title: "Rouge Residence · Udhëzuesi për Mysafirë · Koral Tower, Prishtinë",
+    title: "Rouge Residence Prishtina",
     description:
-      "Udhëzuesi juaj për Rouge Residence në Koral Tower, Prishtinë: hyrja e pavarur, Wi-Fi, rregullat e shtëpisë, ushqimi, transporti dhe këshilla lokale.",
-    ogTitle: "Rouge Residence · Udhëzuesi për Mysafirë",
+      "Rouge Residence Prishtina në Koral Tower: hyrja e pavarur, Wi-Fi, rregullat e shtëpisë, ushqimi, transporti dhe këshilla lokale për mysafirët tanë.",
+    ogTitle: "Rouge Residence Prishtina",
   },
   nav: {
     apartment: "Banesa",

@@ -1,9 +1,9 @@
 const en = {
   meta: {
-    title: "Rouge Residence · Guest Guide · Koral Tower, Prishtina",
+    title: "Rouge Residence Prishtina",
     description:
-      "Your guest guide for Rouge Residence at Koral Tower, Prishtina: self check-in, Wi-Fi, house rules, food, transport and local tips.",
-    ogTitle: "Rouge Residence · Guest Guide",
+      "Rouge Residence Prishtina at Koral Tower: self check-in, Wi-Fi, house rules, food, transport and local tips for our guests.",
+    ogTitle: "Rouge Residence Prishtina",
   },
   nav: {
     apartment: "Apartment",

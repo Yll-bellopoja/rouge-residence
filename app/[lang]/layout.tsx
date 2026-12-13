@@ -28,6 +28,7 @@ export async function generateMetadata({
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
   return {
+    applicationName: "Rouge Residence Prishtina",
     title: t.meta.title,
     description: t.meta.description,
     openGraph: {
@@ -35,7 +36,15 @@ export async function generateMetadata({
       description: t.meta.description,
       type: "website",
       locale: lang,
-      images: [{ url: "/images/og-koral-tower.jpg", width: 1200, height: 630 }],
+      siteName: "Rouge Residence Prishtina",
+      images: [
+        {
+          url: "/images/og-rouge-residence.png",
+          width: 1200,
+          height: 630,
+          alt: "Rouge Residence Prishtina",
+        },
+      ],
     },
     alternates: {
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
