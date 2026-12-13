@@ -1,0 +1,68 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import "../globals.css";
+import { getDictionary, hasLocale, locales } from "./dictionaries";
+
+const display = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
+});
+
+const sans = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
+});
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const t = getDictionary(lang);
+  return {
+    title: t.meta.title,
+    description: t.meta.description,
+    openGraph: {
+      title: t.meta.ogTitle,
+      description: t.meta.description,
+      type: "website",
+      locale: lang,
+      images: [{ url: "/images/og-koral-tower.jpg", width: 1200, height: 630 }],
+    },
+    alternates: {
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+    },
+    // This guide contains the apartment address and Wi-Fi details,
+    // so it is kept out of search engines. Guests reach it via the link.
+    robots: { index: false, follow: false },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#5d171b",
+};
+
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  return (
+    <html
+      lang={lang}
+      className={`${display.variable} ${sans.variable} scroll-smooth antialiased`}
+    >
+      <body className="min-h-full">{children}</body>
+    </html>
+  );
+}
