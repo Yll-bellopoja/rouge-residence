@@ -5,10 +5,12 @@ import { useState } from "react";
 export default function CopyButton({
   value,
   label = "Copy",
+  copiedLabel = "Copied ✓",
   className = "",
 }: {
   value: string;
   label?: string;
+  copiedLabel?: string;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -29,7 +31,7 @@ export default function CopyButton({
       onClick={copy}
       className={`rounded-full border px-4 py-2 text-xs font-medium transition ${className}`}
     >
-      {copied ? "Copied ✓" : label}
+      {copied ? copiedLabel : label}
     </button>
   );
 }
