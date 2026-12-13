@@ -2,10 +2,10 @@ import type { Dictionary } from "./en";
 
 const de: Dictionary = {
   meta: {
-    title: "Rouge Residence · Gästeinformation · Koral Tower, Prishtina",
+    title: "Rouge Residence Prishtina",
     description:
-      "Ihre Gästeinformation für Rouge Residence im Koral Tower, Prishtina: Self-Check-in, WLAN, Hausregeln, Essen, Verkehr und lokale Tipps.",
-    ogTitle: "Rouge Residence · Gästeinformation",
+      "Rouge Residence Prishtina im Koral Tower: Self-Check-in, WLAN, Hausregeln, Essen, Verkehr und lokale Tipps für unsere Gäste.",
+    ogTitle: "Rouge Residence Prishtina",
   },
   nav: {
     apartment: "Wohnung",
